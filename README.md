@@ -10,7 +10,7 @@ Built with [Skybridge](https://docs.skybridge.tech) and hosted on [Alpic](https:
 
 - **Playground:** https://leroy-merlin-app-c62e1e16.alpic.live/try
 - **MCP server** (to add as a connector in Claude or ChatGPT): https://leroy-merlin-app-c62e1e16.alpic.live/mcp
-- **Demo video:** to be added
+- **Demo video:** https://youtu.be/jl3HsZGQ8XU
 
 ## Run it locally
 
