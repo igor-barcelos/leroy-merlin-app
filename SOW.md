@@ -18,7 +18,7 @@
 | # | The user can... | Milestone |
 |---|---|---|
 | R1 | Describe a painting or laminate flooring project in their own words | 1 |
-| R2 | Get quantities calculated from the room dimensions, with the calculation shown | 1 |
+| R2 | Get quantities calculated from the room dimensions or the area, with the calculation shown | 1 |
 | R3 | See products, pack sizes, prices and the total in a Leroy Merlin branded view, on mobile and desktop | 1 |
 | R4 | Swap a product for a cheaper or better one and see the new total | 1 |
 | R5 | See real prices and stock for their store | 2 |
@@ -51,7 +51,7 @@ Each milestone ends with a demo and your approval before the next one starts. Di
 |---|---|---|
 | 1 | "Repaint a 4 × 3 m bedroom, 2.5 m high, walls and ceiling, one door and one window." | 32 m² of walls and 12 m² of ceiling. Two coats: 6.4 L of wall paint and 2.4 L of ceiling paint, rounded up to available cans. |
 | 2 | "Lay laminate in a 20 m² living room." | 22 m² including 10% for cuts, rounded up to full packs, with underlay. |
-| 3 | "I want to repaint my bedroom." | The assistant asks for the dimensions before showing a list. |
+| 3 | "I want to repaint my bedroom." | The assistant asks for the dimensions or the area before showing a list. |
 | 4 | The user picks a cheaper paint in the view. | Product, number of cans and total update. |
 | 5 | "Help me rewire my kitchen." | No product list. The assistant explains this is not covered. |
 

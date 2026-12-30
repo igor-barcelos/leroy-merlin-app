@@ -39,6 +39,7 @@ They cover the quantities, the pack sizes and the totals, including scenarios 1 
 | `src/views/` | One view per tool, as Skybridge requires |
 | `src/components/project.tsx` | The screen shared by both views |
 | `src/components/room.tsx` | Drawing of the room, to scale |
+| `src/components/wall.tsx` | Drawing of one wall, when only the area is known |
 
 ## Choices and shortcuts
 

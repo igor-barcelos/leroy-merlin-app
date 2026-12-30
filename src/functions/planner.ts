@@ -11,17 +11,22 @@ const waste = 0.1;
 const round = (value: number) => Math.round(value * 100) / 100;
 
 /** Cheapest combination of packs that covers the need. */
-export function cheapestPacks(need: number, [pack, ...others]: Pack[]) {
-  const max = Math.ceil(need / pack.size);
-  let best = { counts: [max], price: round(max * pack.price) };
-  if (others.length === 0) return best;
+export function cheapestPacks(need: number, packs: Pack[]) {
+  // Best purchase for every amount up to the need, in steps of 0.01.
+  const best = [{ counts: packs.map(() => 0), price: 0 }];
+  const steps = Math.round(need * 100);
 
-  for (let count = 0; count <= max; count++) {
-    const rest = cheapestPacks(Math.max(0, round(need - count * pack.size)), others);
-    const price = round(count * pack.price + rest.price);
-    if (price < best.price) best = { counts: [count, ...rest.counts], price };
+  for (let step = 1; step <= steps; step++) {
+    const options = packs.map((pack, index) => {
+      const rest = best[Math.max(0, step - Math.round(pack.size * 100))];
+      return {
+        counts: rest.counts.map((count, other) => (other === index ? count + 1 : count)),
+        price: round(rest.price + pack.price),
+      };
+    });
+    best.push(options.reduce((low, option) => (option.price < low.price ? option : low)));
   }
-  return best;
+  return best[steps];
 }
 
 function toLine(id: ItemId, amount: number): Line {
@@ -43,26 +48,33 @@ function toLine(id: ItemId, amount: number): Line {
   };
 }
 
-export function planPainting({ surfaces, color, range, ...room }: Painting): Plan {
-  const { length, width, height, doors, windows } = room;
+const litres = (area: number) => round((area * coats) / coverage);
+const paintStep = (label: string, area: number) =>
+  `${label} paint: ${area} m² × ${coats} coats ÷ ${coverage} m² per litre = ${litres(area)} L`;
+
+export function planPainting(input: Painting): Plan {
+  const { length, width, area, surfaces, color, range } = input;
+  if (area) return planArea(area, input);
+  if (!length || !width) {
+    throw new Error("Size missing. Ask the user for the room length and width, or the area to paint.");
+  }
+
+  const { height, doors, windows } = input;
   const perimeter = 2 * (length + width);
   const floor = round(length * width);
   const walls = round(perimeter * height - doors * doorArea - windows * windowArea);
-  const litres = (area: number) => round((area * coats) / coverage);
 
   const steps: string[] = [];
   const lines: Line[] = [];
   if (surfaces !== "ceiling") {
     steps.push(
       `Walls: ${round(perimeter)} m × ${height} m, minus ${doors} door(s) and ${windows} window(s) = ${walls} m²`,
-      `Wall paint: ${walls} m² × ${coats} coats ÷ ${coverage} m² per litre = ${litres(walls)} L`,
+      paintStep("Wall", walls),
     );
     lines.push(toLine("wallPaint", litres(walls)));
   }
   if (surfaces !== "walls") {
-    steps.push(
-      `Ceiling paint: ${floor} m² × ${coats} coats ÷ ${coverage} m² per litre = ${litres(floor)} L`,
-    );
+    steps.push(paintStep("Ceiling", floor));
     lines.push(toLine("ceilingPaint", litres(floor)));
   }
   lines.push(toLine("roller", 1), toLine("tape", perimeter), toLine("dustSheet", floor));
@@ -70,11 +82,33 @@ export function planPainting({ surfaces, color, range, ...room }: Painting): Pla
   return {
     project: "painting",
     title: `Paint a ${length} × ${width} m room`,
-    room,
+    room: { length, width, height, doors, windows },
     color,
     range,
     steps,
     lines,
+  };
+}
+
+/** Painting plan when the user gives an area instead of the room dimensions. */
+function planArea(area: number, { surfaces, height, color, range }: Painting): Plan {
+  const ceiling = surfaces === "ceiling";
+  const side = round(Math.sqrt(area));
+  return {
+    project: "painting",
+    title: `Paint ${area} m² of ${ceiling ? "ceiling" : "wall"}`,
+    room: ceiling ? { length: side, width: side, height, doors: 1, windows: 1 } : undefined,
+    color,
+    range,
+    steps: [paintStep(ceiling ? "Ceiling" : "Wall", area)],
+    lines: [
+      toLine(ceiling ? "ceilingPaint" : "wallPaint", litres(area)),
+      toLine("roller", 1),
+      // The shape is unknown: assume a square to tape around.
+      toLine("tape", 4 * side),
+      // For a wall, protect a 1 m strip of floor along it.
+      toLine("dustSheet", ceiling ? area : area / height),
+    ],
   };
 }
 

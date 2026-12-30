@@ -35,6 +35,28 @@ describe("painting (SoW scenario 1)", () => {
   });
 });
 
+describe("painting from an area", () => {
+  const wall = { ...bedroom, length: undefined, width: undefined, area: 4 };
+
+  it("needs 0.8 L for a 4 m² wall, and no ceiling paint", () => {
+    const [paint, ...others] = planPainting(wall).lines;
+    expect(paint).toMatchObject({ id: "wallPaint", need: "0.8 L" });
+    expect(paint.options[1].quantity).toBe("1 × 1 L");
+    expect(others.map((line) => line.id)).not.toContain("ceilingPaint");
+  });
+  it("uses ceiling paint when the area is a ceiling", () => {
+    expect(planPainting({ ...wall, surfaces: "ceiling" }).lines[0].id).toBe("ceilingPaint");
+  });
+  it("asks for the size when it is missing (SoW scenario 3)", () => {
+    expect(() => planPainting({ ...wall, area: undefined })).toThrow("Ask the user");
+  });
+  it("stays fast for the biggest room", () => {
+    const start = performance.now();
+    planPainting({ ...bedroom, length: 30, width: 30, height: 6 });
+    expect(performance.now() - start).toBeLessThan(1000);
+  });
+});
+
 describe("flooring (SoW scenario 2)", () => {
   it("adds 10% for cuts and rounds up to full packs", () => {
     const [laminate] = planFlooring({ area: 20, range: "standard" }).lines;

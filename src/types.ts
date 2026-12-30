@@ -23,7 +23,10 @@ export type Room = {
   doors: number;
   windows: number;
 };
-export type Painting = Room & {
+export type Painting = Omit<Room, "length" | "width"> & {
+  length?: number;
+  width?: number;
+  area?: number;
   surfaces: "walls" | "ceiling" | "walls and ceiling";
   color: WallColor;
   range: Range;
@@ -34,7 +37,7 @@ export type Line = { id: ItemId; label: string; need: string; options: Option[] 
 export type Plan = {
   project: "painting" | "flooring";
   title: string;
-  room: Room;
+  room?: Room; // unknown when only a wall area is given
   color: WallColor;
   range: Range;
   steps: string[];
@@ -45,6 +48,7 @@ export type Plan = {
 export type Point = [x: number, y: number, z: number];
 export type ProjectProps = { plan?: Plan };
 export type RoomProps = { room: Room; wallColor: string; laminate: boolean; label: string };
+export type WallProps = { color: string; label: string };
 export type Choices = {
   color: WallColor;
   ranges: Partial<Record<ItemId, Range>>;

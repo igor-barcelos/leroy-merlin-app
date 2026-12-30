@@ -11,15 +11,15 @@ export const catalog = {
     products: {
       budget: {
         name: "Luxens Classique matt wall paint",
-        packs: [{ size: 2.5, price: 16.9 }, { size: 5, price: 21.9 }, { size: 10, price: 27.9 }],
+        packs: [{ size: 0.5, price: 6.9 }, { size: 1, price: 9.9 }, { size: 2.5, price: 16.9 }, { size: 5, price: 21.9 }, { size: 10, price: 27.9 }],
       },
       standard: {
         name: "Luxens Couvrant matt wall paint",
-        packs: [{ size: 2.5, price: 24.9 }, { size: 5, price: 39.9 }, { size: 10, price: 44.9 }],
+        packs: [{ size: 0.5, price: 9.9 }, { size: 1, price: 14.9 }, { size: 2.5, price: 24.9 }, { size: 5, price: 39.9 }, { size: 10, price: 44.9 }],
       },
       premium: {
         name: "Dulux Valentine Architecte matt paint",
-        packs: [{ size: 2.5, price: 49.9 }, { size: 5, price: 69.9 }, { size: 10, price: 89.9 }],
+        packs: [{ size: 0.5, price: 16.9 }, { size: 1, price: 27.9 }, { size: 2.5, price: 49.9 }, { size: 5, price: 69.9 }, { size: 10, price: 89.9 }],
       },
     },
   },

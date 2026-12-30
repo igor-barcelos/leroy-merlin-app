@@ -14,6 +14,7 @@ import { ranges, wallColors } from "../catalog.js";
 import type { Choices, ItemId, Plan, ProjectProps, Range, WallColor } from "../types.js";
 import "./project.css";
 import { Room } from "./room.js";
+import { Wall } from "./wall.js";
 
 const icons: Record<ItemId, LucideIcon> = {
   wallPaint: PaintBucket,
@@ -69,12 +70,16 @@ function PlanView({ plan }: { plan: Plan }) {
   return (
     <div data-llm={`${plan.title}. To buy: ${summary}. Total: ${euros(total)}`}>
       <section className="project">
-        <Room
-          room={plan.room}
-          wallColor={wallColors[choices.color]}
-          laminate={plan.project === "flooring"}
-          label={plan.title}
-        />
+        {plan.room ? (
+          <Room
+            room={plan.room}
+            wallColor={wallColors[choices.color]}
+            laminate={plan.project === "flooring"}
+            label={plan.title}
+          />
+        ) : (
+          <Wall color={wallColors[choices.color]} label={plan.title} />
+        )}
         <div>
           <h1>{plan.title}</h1>
           {plan.lines.some((line) => line.id === "wallPaint") && (

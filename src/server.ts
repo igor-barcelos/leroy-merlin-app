@@ -7,7 +7,7 @@ export const app = new Skybridge({
   version: "0.1.0",
   instructions: `Turns a home project into a Leroy Merlin shopping list with quantities and prices.
 Only two projects are covered: painting a room and laying laminate flooring. For anything else, especially electrical, gas or structural work, say it is not covered and do not call a tool.
-If the room dimensions are missing, ask for them. Never guess them.
+If the size is missing, ask for the room dimensions or the area. Never guess it.
 The view already shows the products, quantities and total: do not repeat the list, add one short piece of advice instead.`,
   handler: (server) =>
     server.registerTool(paintingTool, runPainting).registerTool(flooringTool, runFlooring),
