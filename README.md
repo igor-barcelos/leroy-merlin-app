@@ -4,6 +4,8 @@ An MCP App for ChatGPT and Claude. The user describes a painting or laminate flo
 
 Built with [Skybridge](https://docs.skybridge.tech) and hosted on [Alpic](https://alpic.ai). This is milestone 1 of the [Scope of Work](SOW.md).
 
+> Proof of concept for a hiring exercise, not affiliated with Leroy Merlin.
+
 ## Run it locally
 
 You need **Node.js 24 or later** (`node -v` to check).
@@ -29,7 +31,8 @@ They cover the quantities, the pack sizes and the totals, including scenarios 1 
 
 | File | Role |
 |---|---|
-| `src/server.ts` | The two tools and the instructions for the assistant |
+| `src/server.ts` | The app and the instructions for the assistant |
+| `src/tools/` | One file per tool: name, description, inputs and view |
 | `src/planner.ts` | Quantities and prices |
 | `src/catalog.ts` | Sample products |
 | `src/types.ts` | All the types |
