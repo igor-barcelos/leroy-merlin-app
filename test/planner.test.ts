@@ -11,6 +11,7 @@ const bedroom = {
   surfaces: "walls and ceiling",
   color: "white",
   range: "standard",
+  lang: "en",
 } as const;
 
 const needs = (plan: ReturnType<typeof planPainting>) =>
@@ -60,7 +61,7 @@ describe("painting from an area", () => {
 
 describe("flooring (SoW scenario 2)", () => {
   it("adds 10% for cuts and rounds up to full packs", () => {
-    const [laminate] = planFlooring({ area: 20, range: "standard" }).lines;
+    const [laminate] = planFlooring({ area: 20, range: "standard", lang: "en" }).lines;
     expect(laminate.need).toBe("22 m²");
     expect(laminate.options[1].quantity).toBe("12 × 1.99 m²");
   });
@@ -77,4 +78,10 @@ it("gives the model a total for the chosen range", () => {
   const total = (range: "budget" | "premium") =>
     Number(describePlan(planPainting({ ...bedroom, range })).split("€").at(-1));
   expect(total("budget")).toBeLessThan(total("premium"));
+});
+
+it("writes the plan in French", () => {
+  const plan = planPainting({ ...bedroom, lang: "fr" });
+  expect(plan.title).toBe("Peindre une pièce de 4 × 3 m");
+  expect(plan.lines[0]).toMatchObject({ label: "Peinture murs", need: "6,4 L" });
 });

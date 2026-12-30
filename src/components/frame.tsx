@@ -1,18 +1,19 @@
 import { useUser } from "skybridge/web";
 import logo from "../assets/logo.webp";
+import { texts } from "../texts.js";
 import type { FrameProps } from "../types.js";
 import "./project.css";
 
 /** Branded frame shared by every view. */
-export function Frame({ children }: FrameProps) {
+export function Frame({ lang = "fr", children }: FrameProps) {
   const { theme } = useUser();
 
   return (
-    <main className="app" data-theme={theme}>
+    <main className="app" lang={lang} data-theme={theme}>
       <header className="brand">
         <img src={logo} alt="Leroy Merlin" />
-        <strong>Project planner</strong>
-        <span className="badge">Demo</span>
+        <strong>{texts[lang].planner}</strong>
+        <span className="badge">{texts[lang].demo}</span>
       </header>
       {children}
     </main>

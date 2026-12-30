@@ -1,17 +1,24 @@
 import { catalog, ranges } from "../catalog.js";
-import type { ItemId, Range, Result } from "../types.js";
+import type { ItemId, Range, Result, Search } from "../types.js";
 
-/** Products whose name or type matches the most words of the query. */
-export function searchProducts(query: string, range?: Range): Result[] {
-  const words = query.toLowerCase().split(/\s+/).map((word) => word.replace(/s$/, "")).filter(Boolean);
+// "Peintures" and "peinture" give the same word.
+const simplify = (text: string) => text.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+
+/** Products whose name or type matches the most words of the query, in French or English. */
+export function searchProducts({ query, range, lang }: Search): Result[] {
+  const words = simplify(query)
+    .split(/\s+/)
+    .filter((word) => word.length > 2)
+    .map((word) => word.replace(/[sx]$/, ""));
   const scored = (Object.keys(catalog) as ItemId[]).flatMap((id) =>
     ranges
-      .filter((one) => !range || one === range)
+      .filter((one: Range) => !range || one === range)
       .map((one) => {
         const { label, unit, products } = catalog[id];
-        const text = `${label} ${products[one].name}`.toLowerCase();
+        const { name, packs } = products[one];
+        const text = simplify([label.fr, label.en, name.fr, name.en].join(" "));
         const score = words.filter((word) => text.includes(word)).length;
-        return { score, result: { id, label, unit, range: one, ...products[one] } };
+        return { score, result: { id, unit, range: one, name: name[lang], packs } };
       }),
   );
   const best = Math.max(...scored.map(({ score }) => score));

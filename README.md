@@ -42,6 +42,7 @@ They cover the quantities, the pack sizes, the totals and the search, including 
 | `src/functions/planner.ts` | Quantities and prices |
 | `src/functions/search.ts` | Product search by keywords |
 | `src/catalog.ts` | Sample products |
+| `src/texts.ts` | Texts in French and English |
 | `src/types.ts` | All the types |
 | `src/views/` | One view per tool, as Skybridge requires |
 | `src/components/frame.tsx` | Branded header shared by every view |
@@ -59,4 +60,4 @@ They cover the quantities, the pack sizes, the totals and the search, including 
 - **Simulated checkout.** `place-order` returns a made-up order number: no order is created and nothing is charged. Only the view can call it, so the user always confirms with the Pay button. The real version would price the order on the server and hand payment to leroymerlin.fr.
 - **Logo, but no product photos.** The Leroy Merlin logo is used for this demo only, with a "Demo" badge. Products are shown with our own drawings: real photos need Leroy Merlin's approval.
 - **Simple search.** `search-products` matches keywords against the sample catalogue. The real version would call the Leroy Merlin search API.
-- **English only.** A French interface is needed before real customers use the app.
+- **French and English.** The assistant passes the language of the user, and French is the default. Any other language gets the English view.

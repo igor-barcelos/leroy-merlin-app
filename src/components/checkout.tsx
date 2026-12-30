@@ -2,10 +2,12 @@ import { ArrowLeft, CircleCheck, CreditCard } from "lucide-react";
 import { deliveries } from "../catalog.js";
 import { euros } from "../functions/format.js";
 import { useCallTool } from "../helpers.js";
+import { texts } from "../texts.js";
 import type { CheckoutProps, ConfirmationProps, Delivery } from "../types.js";
 
 /** Order summary, delivery choice and a simulated payment. */
-export function Checkout({ lines, delivery, onDelivery, onBack, onPaid }: CheckoutProps) {
+export function Checkout({ lines, delivery, lang, onDelivery, onBack, onPaid }: CheckoutProps) {
+  const text = texts[lang];
   const { callTool, isPending, isError } = useCallTool("place-order");
   const products = lines.reduce((sum, line) => sum + line.price, 0);
   const total = products + deliveries[delivery].price;
@@ -14,12 +16,12 @@ export function Checkout({ lines, delivery, onDelivery, onBack, onPaid }: Checko
     callTool({ lines, delivery }, { onSuccess: (data) => onPaid(data.structuredContent) });
 
   return (
-    <section className="checkout" data-llm={`Checkout open, not paid yet. Total: ${euros(total)}`}>
+    <section className="checkout" data-llm={`Checkout open, not paid yet. Total: ${euros(total, lang)}`}>
       <button className="back" type="button" onClick={onBack}>
         <ArrowLeft size={16} aria-hidden />
-        Back to the list
+        {text.back}
       </button>
-      <h1>Checkout</h1>
+      <h1>{text.checkout}</h1>
 
       <ul className="summary">
         {lines.map((line) => (
@@ -28,13 +30,13 @@ export function Checkout({ lines, delivery, onDelivery, onBack, onPaid }: Checko
               {line.name}
               <small>{line.quantity}</small>
             </span>
-            <span className="price">{euros(line.price)}</span>
+            <span className="price">{euros(line.price, lang)}</span>
           </li>
         ))}
       </ul>
 
       <fieldset className="deliveries">
-        <legend>Delivery</legend>
+        <legend>{text.delivery}</legend>
         {(Object.keys(deliveries) as Delivery[]).map((option) => (
           <label key={option}>
             <input
@@ -44,11 +46,11 @@ export function Checkout({ lines, delivery, onDelivery, onBack, onPaid }: Checko
               onChange={() => onDelivery(option)}
             />
             <span>
-              {deliveries[option].label}
-              <small>{deliveries[option].detail}</small>
+              {text.deliveries[option].label}
+              <small>{text.deliveries[option].detail}</small>
             </span>
             <span className="price">
-              {deliveries[option].price ? euros(deliveries[option].price) : "Free"}
+              {deliveries[option].price ? euros(deliveries[option].price, lang) : text.free}
             </span>
           </label>
         ))}
@@ -57,39 +59,40 @@ export function Checkout({ lines, delivery, onDelivery, onBack, onPaid }: Checko
       <p className="card">
         <CreditCard size={20} aria-hidden />
         <span>
-          Test card ending 4242
-          <small>Demo: no real payment is made</small>
+          {text.card}
+          <small>{text.noPayment}</small>
         </span>
       </p>
 
       {isError && (
         <p className="error" role="alert">
-          The payment did not go through. Please try again.
+          {text.failed}
         </p>
       )}
       <button className="pay" type="button" disabled={isPending} onClick={pay}>
-        {isPending ? "Paying…" : `Pay ${euros(total)}`}
+        {isPending ? text.paying : text.pay(euros(total, lang))}
       </button>
     </section>
   );
 }
 
-export function Confirmation({ receipt }: ConfirmationProps) {
-  const { label, detail } = deliveries[receipt.delivery];
+export function Confirmation({ receipt, lang }: ConfirmationProps) {
+  const text = texts[lang];
+  const { label, detail } = text.deliveries[receipt.delivery];
   return (
     <section
       className="confirmation"
-      data-llm={`Simulated order ${receipt.id} confirmed. Total: ${euros(receipt.total)}. ${label}`}
+      data-llm={`Simulated order ${receipt.id} confirmed. Total: ${euros(receipt.total, lang)}. ${label}`}
     >
       <CircleCheck size={44} aria-hidden />
-      <h1>Order confirmed</h1>
+      <h1>{text.confirmed}</h1>
       <p>
-        Order {receipt.id} · <strong>{euros(receipt.total)}</strong>
+        {text.order} {receipt.id} · <strong>{euros(receipt.total, lang)}</strong>
       </p>
       <p>
-        {label}: {detail.toLowerCase()}
+        {label} · {detail}
       </p>
-      <small>Demo order: nothing was charged and no order was created.</small>
+      <small>{text.notCharged}</small>
     </section>
   );
 }

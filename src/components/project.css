@@ -67,9 +67,6 @@
   padding: 14px 16px 0;
   color: var(--muted);
 }
-.range::first-letter {
-  text-transform: uppercase;
-}
 .price small {
   font-size: 12px;
   font-weight: 400;

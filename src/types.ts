@@ -1,24 +1,27 @@
 import type { ReactNode } from "react";
 import type { catalog, deliveries, ranges, wallColors } from "./catalog.js";
 import type { app } from "./server.js";
+import type { texts } from "./texts.js";
 
 export type AppType = typeof app;
+
+export type Lang = keyof typeof texts;
 
 // Catalogue
 export type Range = (typeof ranges)[number];
 export type WallColor = keyof typeof wallColors;
 export type ItemId = keyof typeof catalog;
 export type Pack = { size: number; price: number };
-export type Product = { name: string; packs: Pack[] };
+export type Product = { name: Record<Lang, string>; packs: Pack[] };
 export type Item = {
-  label: string;
+  label: Record<Lang, string>;
   unit: "L" | "m²" | "m" | "pc";
   products: Record<Range, Product>;
 };
 
 // Search
-export type Search = { query: string; range?: Range };
-export type Result = Product & { id: ItemId; label: string; unit: Item["unit"]; range: Range };
+export type Search = { query: string; range?: Range; lang: Lang };
+export type Result = { id: ItemId; name: string; packs: Pack[]; unit: Item["unit"]; range: Range };
 
 // Plan
 export type Room = {
@@ -35,12 +38,14 @@ export type Painting = Omit<Room, "length" | "width"> & {
   surfaces: "walls" | "ceiling" | "walls and ceiling";
   color: WallColor;
   range: Range;
+  lang: Lang;
 };
-export type Flooring = { area: number; range: Range };
+export type Flooring = { area: number; range: Range; lang: Lang };
 export type Option = { range: Range; name: string; quantity: string; price: number };
 export type Line = { id: ItemId; label: string; need: string; options: Option[] };
 export type Plan = {
   project: "painting" | "flooring";
+  lang: Lang;
   title: string;
   room?: Room; // unknown when only a wall area is given
   color: WallColor;
@@ -57,7 +62,7 @@ export type Receipt = { id: string; delivery: Delivery; total: number };
 
 // View
 export type Point = [x: number, y: number, z: number];
-export type FrameProps = { children: ReactNode };
+export type FrameProps = { lang?: Lang; children: ReactNode };
 export type ProjectProps = { plan?: Plan };
 export type RoomProps = { room: Room; wallColor: string; laminate: boolean; label: string };
 export type PictureProps = { id: ItemId; color: string };
@@ -71,8 +76,9 @@ export type Choices = {
   receipt?: Receipt;
 };
 export type CheckoutProps = Order & {
+  lang: Lang;
   onDelivery: (delivery: Delivery) => void;
   onBack: () => void;
   onPaid: (receipt: Receipt) => void;
 };
-export type ConfirmationProps = { receipt: Receipt };
+export type ConfirmationProps = { receipt: Receipt; lang: Lang };

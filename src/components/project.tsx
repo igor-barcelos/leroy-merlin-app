@@ -2,6 +2,7 @@ import { Trash2 } from "lucide-react";
 import { useViewState } from "skybridge/web";
 import { ranges, wallColors } from "../catalog.js";
 import { euros } from "../functions/format.js";
+import { texts } from "../texts.js";
 import type { Choices, ItemId, Plan, ProjectProps, Range, WallColor } from "../types.js";
 import { Checkout, Confirmation } from "./checkout.js";
 import { Frame } from "./frame.js";
@@ -10,10 +11,16 @@ import { Room } from "./room.js";
 import { Wall } from "./wall.js";
 
 export function Project({ plan }: ProjectProps) {
-  return <Frame>{plan ? <PlanView plan={plan} /> : <p className="loading">Preparing your list…</p>}</Frame>;
+  return (
+    <Frame lang={plan?.lang}>
+      {plan ? <PlanView plan={plan} /> : <p className="loading">{texts.fr.preparing}</p>}
+    </Frame>
+  );
 }
 
 function PlanView({ plan }: { plan: Plan }) {
+  const { lang } = plan;
+  const text = texts[lang];
   // Shared with the model, so it knows what the user picked.
   // Defaults are applied here because data-llm can fill this state before the user does.
   const [saved, setSaved] = useViewState<Partial<Choices>>({});
@@ -40,12 +47,13 @@ function PlanView({ plan }: { plan: Plan }) {
 
   const summary = lines.map(({ product }) => `${product.name} (${product.quantity})`).join(", ");
 
-  if (choices.receipt) return <Confirmation receipt={choices.receipt} />;
+  if (choices.receipt) return <Confirmation receipt={choices.receipt} lang={lang} />;
   if (choices.checkout) {
     return (
       <Checkout
         lines={lines.map(({ product }) => product)}
         delivery={choices.delivery}
+        lang={lang}
         onDelivery={(delivery) => save({ delivery })}
         onBack={() => save({ checkout: false })}
         onPaid={(receipt) => save({ receipt })}
@@ -54,7 +62,7 @@ function PlanView({ plan }: { plan: Plan }) {
   }
 
   return (
-    <div data-llm={`${plan.title}. To buy: ${summary}. Total: ${euros(total)}`}>
+    <div data-llm={`${plan.title}. To buy: ${summary}. Total: ${euros(total, lang)}`}>
       <section className="project">
         {plan.room ? (
           <Room
@@ -70,12 +78,12 @@ function PlanView({ plan }: { plan: Plan }) {
           <h1>{plan.title}</h1>
           {plan.lines.some((line) => line.id === "wallPaint") && (
             <fieldset className="colors">
-              <legend>Wall colour: {choices.color}</legend>
+              <legend>{text.wallColor} {text.colors[choices.color]}</legend>
               {(Object.keys(wallColors) as WallColor[]).map((color) => (
                 <button
                   key={color}
                   type="button"
-                  aria-label={color}
+                  aria-label={text.colors[color]}
                   aria-pressed={choices.color === color}
                   style={{ background: wallColors[color] }}
                   onClick={() => save({ color })}
@@ -84,7 +92,7 @@ function PlanView({ plan }: { plan: Plan }) {
             </fieldset>
           )}
           <details>
-            <summary>How we calculated this</summary>
+            <summary>{text.calculation}</summary>
             <ul>
               {plan.steps.map((step) => (
                 <li key={step}>{step}</li>
@@ -95,7 +103,7 @@ function PlanView({ plan }: { plan: Plan }) {
       </section>
 
       <fieldset className="ranges">
-        <legend>Range for the whole list</legend>
+        <legend>{text.allRanges}</legend>
         {ranges.map((range) => (
           <button
             key={range}
@@ -103,7 +111,7 @@ function PlanView({ plan }: { plan: Plan }) {
             aria-pressed={sharedRange === range}
             onClick={() => setAll(range)}
           >
-            {range}
+            {text.ranges[range]}
           </button>
         ))}
       </fieldset>
@@ -115,25 +123,25 @@ function PlanView({ plan }: { plan: Plan }) {
             <div className="product">
               <strong>{product.name}</strong>
               <span>
-                {product.quantity} · you need {need}
+                {product.quantity} · {text.need(need)}
               </span>
               <select
-                aria-label={`${label} range`}
+                aria-label={text.rangeOf(label)}
                 value={range}
                 onChange={(event) => setOne(id, event.target.value as Range)}
               >
                 {options.map((option) => (
                   <option key={option.range} value={option.range}>
-                    {option.range}, {euros(option.price)}
+                    {text.ranges[option.range]}, {euros(option.price, lang)}
                   </option>
                 ))}
               </select>
             </div>
-            <span className="price">{euros(product.price)}</span>
+            <span className="price">{euros(product.price, lang)}</span>
             <button
               className="remove"
               type="button"
-              aria-label={`Remove ${product.name}`}
+              aria-label={text.remove(product.name)}
               onClick={() => remove(id)}
             >
               <Trash2 size={18} aria-hidden />
@@ -144,8 +152,8 @@ function PlanView({ plan }: { plan: Plan }) {
 
       <footer>
         <div>
-          <span>Total, {lines.length} products</span>
-          <strong aria-live="polite">{euros(total)}</strong>
+          <span>{text.total(lines.length)}</span>
+          <strong aria-live="polite">{euros(total, lang)}</strong>
         </div>
         <button
           className="pay"
@@ -153,9 +161,9 @@ function PlanView({ plan }: { plan: Plan }) {
           disabled={lines.length === 0}
           onClick={() => save({ checkout: true })}
         >
-          Checkout
+          {text.toCheckout}
         </button>
-        <small>Sample catalogue: products and prices are illustrative.</small>
+        <small>{text.sample}</small>
       </footer>
     </div>
   );

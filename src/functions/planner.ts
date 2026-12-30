@@ -1,5 +1,7 @@
 import { catalog, ranges } from "../catalog.js";
-import type { Flooring, ItemId, Line, Pack, Painting, Plan } from "../types.js";
+import { texts } from "../texts.js";
+import type { Flooring, ItemId, Lang, Line, Pack, Painting, Plan } from "../types.js";
+import { amount, decimal } from "./format.js";
 
 // To be validated by a Leroy Merlin expert (see SOW.md).
 const coats = 2;
@@ -29,31 +31,31 @@ export function cheapestPacks(need: number, packs: Pack[]) {
   return best[steps];
 }
 
-function toLine(id: ItemId, amount: number): Line {
+function toLine(id: ItemId, value: number, lang: Lang): Line {
   const { label, unit, products } = catalog[id];
-  const need = round(amount);
+  const need = round(value);
   return {
     id,
-    label,
-    need: `${need} ${unit}`,
+    label: label[lang],
+    need: amount(need, unit, lang),
     options: ranges.map((range) => {
       const { name, packs } = products[range];
       const { counts, price } = cheapestPacks(need, packs);
       const quantity = counts
-        .map((count, index) => (count > 0 ? `${count} × ${packs[index].size} ${unit}` : ""))
+        .map((count, index) => (count > 0 ? `${count} × ${amount(packs[index].size, unit, lang)}` : ""))
         .filter(Boolean)
         .join(" + ");
-      return { range, name, quantity: unit === "pc" ? `${need} pc` : quantity, price };
+      return { range, name: name[lang], quantity: unit === "pc" ? amount(need, unit, lang) : quantity, price };
     }),
   };
 }
 
 const litres = (area: number) => round((area * coats) / coverage);
-const paintStep = (label: string, area: number) =>
-  `${label} paint: ${area} m² × ${coats} coats ÷ ${coverage} m² per litre = ${litres(area)} L`;
+const paintStep = (surface: "wall" | "ceiling", area: number, lang: Lang) =>
+  texts[lang][`${surface}PaintStep`](decimal(area, lang), coats, coverage, decimal(litres(area), lang));
 
 export function planPainting(input: Painting): Plan {
-  const { length, width, area, surfaces, color, range } = input;
+  const { length, width, area, surfaces, color, range, lang } = input;
   if (area) return planArea(area, input);
   if (!length || !width) {
     throw new Error("Size missing. Ask the user for the room length and width, or the area to paint.");
@@ -68,20 +70,21 @@ export function planPainting(input: Painting): Plan {
   const lines: Line[] = [];
   if (surfaces !== "ceiling") {
     steps.push(
-      `Walls: ${round(perimeter)} m × ${height} m, minus ${doors} door(s) and ${windows} window(s) = ${walls} m²`,
-      paintStep("Wall", walls),
+      texts[lang].wallStep(decimal(perimeter, lang), decimal(height, lang), doors, windows, decimal(walls, lang)),
+      paintStep("wall", walls, lang),
     );
-    lines.push(toLine("wallPaint", litres(walls)));
+    lines.push(toLine("wallPaint", litres(walls), lang));
   }
   if (surfaces !== "walls") {
-    steps.push(paintStep("Ceiling", floor));
-    lines.push(toLine("ceilingPaint", litres(floor)));
+    steps.push(paintStep("ceiling", floor, lang));
+    lines.push(toLine("ceilingPaint", litres(floor), lang));
   }
-  lines.push(toLine("roller", 1), toLine("tape", perimeter), toLine("dustSheet", floor));
+  lines.push(toLine("roller", 1, lang), toLine("tape", perimeter, lang), toLine("dustSheet", floor, lang));
 
   return {
     project: "painting",
-    title: `Paint a ${length} × ${width} m room`,
+    lang,
+    title: texts[lang].paintRoom(decimal(length, lang), decimal(width, lang)),
     room: { length, width, height, doors, windows },
     color,
     range,
@@ -91,39 +94,41 @@ export function planPainting(input: Painting): Plan {
 }
 
 /** Painting plan when the user gives an area instead of the room dimensions. */
-function planArea(area: number, { surfaces, height, color, range }: Painting): Plan {
+function planArea(area: number, { surfaces, height, color, range, lang }: Painting): Plan {
   const ceiling = surfaces === "ceiling";
   const side = round(Math.sqrt(area));
   return {
     project: "painting",
-    title: `Paint ${area} m² of ${ceiling ? "ceiling" : "wall"}`,
+    lang,
+    title: texts[lang][ceiling ? "paintCeiling" : "paintWall"](decimal(area, lang)),
     room: ceiling ? { length: side, width: side, height, doors: 1, windows: 1 } : undefined,
     color,
     range,
-    steps: [paintStep(ceiling ? "Ceiling" : "Wall", area)],
+    steps: [paintStep(ceiling ? "ceiling" : "wall", area, lang)],
     lines: [
-      toLine(ceiling ? "ceilingPaint" : "wallPaint", litres(area)),
-      toLine("roller", 1),
+      toLine(ceiling ? "ceilingPaint" : "wallPaint", litres(area), lang),
+      toLine("roller", 1, lang),
       // The shape is unknown: assume a square to tape around.
-      toLine("tape", 4 * side),
+      toLine("tape", 4 * side, lang),
       // For a wall, protect a 1 m strip of floor along it.
-      toLine("dustSheet", ceiling ? area : area / height),
+      toLine("dustSheet", ceiling ? area : area / height, lang),
     ],
   };
 }
 
-export function planFlooring({ area, range }: Flooring): Plan {
+export function planFlooring({ area, range, lang }: Flooring): Plan {
   const total = round(area * (1 + waste));
   const side = round(Math.sqrt(area));
   return {
     project: "flooring",
-    title: `Lay laminate in a ${area} m² room`,
+    lang,
+    title: texts[lang].layLaminate(decimal(area, lang)),
     // Only the area is known, so the room is drawn as a square.
     room: { length: side, width: side, height: 2.5, doors: 1, windows: 1 },
     color: "white",
     range,
-    steps: [`Laminate: ${area} m² + ${waste * 100}% for cuts = ${total} m²`],
-    lines: [toLine("laminate", total), toLine("underlay", area), toLine("fittingKit", 1)],
+    steps: [texts[lang].laminateStep(decimal(area, lang), waste * 100, decimal(total, lang))],
+    lines: [toLine("laminate", total, lang), toLine("underlay", area, lang), toLine("fittingKit", 1, lang)],
   };
 }
 

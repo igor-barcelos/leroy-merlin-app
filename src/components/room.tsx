@@ -20,7 +20,12 @@ export function Room({ room, wallColor, laminate, label }: RoomProps) {
       role="img"
       aria-label={label}
     >
-      <polygon points={points([0, 0, 0], [length, 0, 0], [length, 0, height], [0, 0, height])} fill={wallColor} />
+      <polygon
+        points={points([0, 0, 0], [length, 0, 0], [length, 0, height], [0, 0, height])}
+        fill={wallColor}
+        stroke="#c9c5bc"
+        strokeWidth={0.02}
+      />
       <polygon points={points([0, 0, 0], [0, width, 0], [0, width, height], [0, 0, height])} fill={wallColor} />
       {/* Shade one wall to give depth */}
       <polygon points={points([0, 0, 0], [0, width, 0], [0, width, height], [0, 0, height])} fill="#000" opacity={0.12} />

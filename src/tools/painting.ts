@@ -2,7 +2,7 @@ import { z } from "zod";
 import { wallColors } from "../catalog.js";
 import { planPainting } from "../functions/planner.js";
 import type { Painting, WallColor } from "../types.js";
-import { annotations, range, reply } from "./shared.js";
+import { annotations, lang, range, reply } from "./shared.js";
 
 export const paintingTool = {
   name: "plan-painting",
@@ -26,6 +26,7 @@ export const paintingTool = {
       .default("white")
       .describe("Wall colour closest to what the user asked for"),
     range,
+    lang,
   },
   annotations: { title: "Plan a painting project", ...annotations },
   view: { component: "painting", description: "Painting project with products and total" },
