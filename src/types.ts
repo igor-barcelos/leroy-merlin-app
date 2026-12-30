@@ -1,0 +1,52 @@
+import type { catalog, ranges, wallColors } from "./catalog.js";
+import type { app } from "./server.js";
+
+export type AppType = typeof app;
+
+// Catalogue
+export type Range = (typeof ranges)[number];
+export type WallColor = keyof typeof wallColors;
+export type ItemId = keyof typeof catalog;
+export type Pack = { size: number; price: number };
+export type Product = { name: string; packs: Pack[] };
+export type Item = {
+  label: string;
+  unit: "L" | "m²" | "m" | "pc";
+  products: Record<Range, Product>;
+};
+
+// Plan
+export type Room = {
+  length: number;
+  width: number;
+  height: number;
+  doors: number;
+  windows: number;
+};
+export type Painting = Room & {
+  surfaces: "walls" | "ceiling" | "walls and ceiling";
+  color: WallColor;
+  range: Range;
+};
+export type Flooring = { area: number; range: Range };
+export type Option = { range: Range; name: string; quantity: string; price: number };
+export type Line = { id: ItemId; label: string; need: string; options: Option[] };
+export type Plan = {
+  project: "painting" | "flooring";
+  title: string;
+  room: Room;
+  color: WallColor;
+  range: Range;
+  steps: string[];
+  lines: Line[];
+};
+
+// View
+export type Point = [x: number, y: number, z: number];
+export type ProjectProps = { plan?: Plan };
+export type RoomProps = { room: Room; wallColor: string; laminate: boolean; label: string };
+export type Choices = {
+  color: WallColor;
+  ranges: Partial<Record<ItemId, Range>>;
+  removed: ItemId[];
+};

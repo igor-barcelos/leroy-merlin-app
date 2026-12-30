@@ -1,0 +1,50 @@
+import { describe, expect, it } from "vitest";
+import { cheapestPacks, describePlan, planFlooring, planPainting } from "../src/planner.js";
+
+const bedroom = {
+  length: 4,
+  width: 3,
+  height: 2.5,
+  doors: 1,
+  windows: 1,
+  surfaces: "walls and ceiling",
+  color: "white",
+  range: "standard",
+} as const;
+
+const needs = (plan: ReturnType<typeof planPainting>) =>
+  Object.fromEntries(plan.lines.map((line) => [line.id, line.need]));
+
+describe("cheapestPacks", () => {
+  it("mixes pack sizes when it is cheaper", () => {
+    const packs = [{ size: 2.5, price: 30 }, { size: 5, price: 50 }];
+    expect(cheapestPacks(6.4, packs)).toEqual({ counts: [1, 1], price: 80 });
+  });
+  it("buys a bigger pack when it costs less", () => {
+    const packs = [{ size: 2.5, price: 20 }, { size: 10, price: 45 }];
+    expect(cheapestPacks(6.4, packs)).toEqual({ counts: [0, 1], price: 45 });
+  });
+});
+
+describe("painting (SoW scenario 1)", () => {
+  it("needs 6.4 L for the walls and 2.4 L for the ceiling", () => {
+    expect(needs(planPainting(bedroom))).toMatchObject({ wallPaint: "6.4 L", ceilingPaint: "2.4 L" });
+  });
+  it("leaves out ceiling paint when only the walls are painted", () => {
+    expect(needs(planPainting({ ...bedroom, surfaces: "walls" }))).not.toHaveProperty("ceilingPaint");
+  });
+});
+
+describe("flooring (SoW scenario 2)", () => {
+  it("adds 10% for cuts and rounds up to full packs", () => {
+    const [laminate] = planFlooring({ area: 20, range: "standard" }).lines;
+    expect(laminate.need).toBe("22 m²");
+    expect(laminate.options[1].quantity).toBe("12 × 1.99 m²");
+  });
+});
+
+it("gives the model a total for the chosen range", () => {
+  const total = (range: "budget" | "premium") =>
+    Number(describePlan(planPainting({ ...bedroom, range })).split("€").at(-1));
+  expect(total("budget")).toBeLessThan(total("premium"));
+});
