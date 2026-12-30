@@ -1,50 +1,65 @@
-# Scope of Work: Leroy Merlin project planner for ChatGPT and Claude
+# Statement of Work: Leroy Merlin project planner for ChatGPT and Claude
 
-**Customer:** Leroy Merlin France | **Supplier:** Alpic | **Version:** 1.0, draft for review
+**Customer:** Leroy Merlin France, Digital team | **Supplier:** Alpic | **Version:** 1.0, draft for review | **Date:** 30 December 2026
 
 ## 1. Project brief
 
+**Context.** Leroy Merlin is the leading DIY retailer in France. More and more of its customers now start a project with a question to an AI assistant, and Leroy Merlin is not present in that conversation.
+
 **Problem.** People start a home project with a goal, but they don't know what to buy or how much. When they ask an AI assistant, they get generic advice, without real products or a budget.
 
-**Solution.** An app inside ChatGPT and Claude that turns a project into a ready-to-buy list: the right products, the right quantities and the total price.
+**Solution.** A Leroy Merlin app inside ChatGPT and Claude that turns any home project into a ready-to-buy list: the right products, the right quantities and the total price. It covers every Leroy Merlin department: paint, flooring and tiling, plumbing, electricity, heating, bathroom, kitchen, garden, tools and building materials.
 
 > "I want to repaint a 4 × 3 m bedroom, walls and ceiling."
-> The app works out the paint needed, shows the full list with the total, and lets the user switch to a cheaper or better product.
+> The app works out the paint needed, shows the full list with the total, and lets the user switch to a cheaper or better product, then check out.
 
-**Goal.** Bring customers from the conversation to a complete Leroy Merlin basket. We will track the share of conversations that reach a product list, the share of lists sent to the basket, and the average basket value. Targets to be agreed before the pilot.
+**Business goals.** Bring customers from the conversation to a complete Leroy Merlin basket. We will track the share of conversations that reach a product list, the share of lists sent to the basket, and the average basket value compared with the website. Targets are agreed after milestone 2, once real prices are in.
 
 ## 2. Requirements
 
 | # | The user can... | Milestone |
 |---|---|---|
-| R1 | Describe a painting or laminate flooring project in their own words | 1 |
-| R2 | Get quantities calculated from the room dimensions or the area, with the calculation shown | 1 |
+| R1 | Describe a home project in their own words, in any department | 1: painting and laminate flooring. 2: all departments |
+| R2 | Get the quantities, with the calculation shown | 1 |
 | R3 | See products, pack sizes, prices and the total in a Leroy Merlin branded view, on mobile and desktop | 1 |
-| R4 | Swap a product for a cheaper or better one and see the new total | 1 |
-| R5 | See real prices and stock for their store | 2 |
-| R6 | Check out from the view, with payment simulated | 1 |
-| R7 | Send the list to their Leroy Merlin basket and pay on leroymerlin.fr | 3 |
+| R4 | Swap a product for a cheaper or better one, or remove it, and see the new total | 1 |
+| R5 | Ask about any product and see the matching products with their prices | 1: sample catalogue. 2: full catalogue |
+| R6 | Get a safety warning, and the advice to use a professional, for regulated work such as gas or the electrical panel | 2 |
+| R7 | Order the whole list and pay securely | 3 |
 
-**Out of scope:** real payment inside the chat, electrical, gas and structural work, booking an installer, order tracking.
+**Out of scope:** booking an installer, order tracking, customer accounts.
 
 ## 3. Scope, milestones and timeline
 
+Kick-off in January 2027, ten weeks to launch. Milestone 1 proves the experience on two projects. Milestone 2 opens it to the whole catalogue.
+
 | Milestone | Deliverables | Timeline |
 |---|---|---|
-| **1. Proof of concept** | Hosted app covering painting and laminate flooring, with a sample catalogue and a simulated checkout. Demo video, source code. | Week 1 |
-| **2. Live catalogue** | Connection to the product, price and stock APIs. Store selection. | Weeks 2–4 |
-| **3. Basket and pilot** | Transfer to the online basket. Usage dashboard. Pilot with a small group of customers. | Weeks 5–7 |
-| **4. Launch** | Fixes from the pilot. Submission to the ChatGPT and Claude app directories. Handover and training. | Week 8 |
+| **1. Proof of concept** | Hosted app covering painting and laminate flooring, with a sample catalogue, product search and a simulated checkout. | Week 1 |
+| **2. All departments** | Connection to your product, price and stock APIs. Shopping lists for a project in any department, and search across the full catalogue. Safety messages. Store selection. | Weeks 2–5 |
+| **3. Basket and pilot** | Transfer to the online basket and payment. Usage dashboard. Pilot with a small group of customers. | Weeks 6–8 |
+| **4. Launch** | Fixes from the pilot. Submission to the ChatGPT and Claude app directories. Handover and training of your team. | Weeks 9–10 |
 
-Each milestone ends with a demo and your approval before the next one starts. Directory review times depend on OpenAI and Anthropic and are not included. No personal data is collected in milestones 1 and 2.
+Each milestone ends with a demo and your written approval.
 
-**What we need from you:** a product owner for a 30-minute weekly review, approval to use the brand and product images, API access with a technical contact (start of week 2), and a DIY expert to validate the calculation rules (before the pilot).
+**Team.** Alpic: one Forward Deployed Engineer, your single contact from scoping to launch. Leroy Merlin:
 
-**Main risks:** if API access is late, the app stays on the sample catalogue and milestone 2 moves accordingly. To avoid wrong quantities, the rules are tested, validated by your expert and shown to the user.
+| Who | What we need | When |
+|---|---|---|
+| Product owner | A 30-minute weekly review and the approval of each milestone | Every week |
+| API contact | Access to the product, price and stock APIs, with a test environment | Start of week 2 |
+| Brand team | Approval to use the logo and product images, and review of the view | Week 2 |
+| Department experts | Validation of the calculation rules and safety messages | Before the pilot |
+
+**Data.** The app is hosted on Alpic. No personal data is collected in milestones 1 and 2. From milestone 3, the app handles the selected store and the list, after review by your data protection team.
+
+**Main risks.** If API access is late, the app stays on the sample catalogue and milestone 2 moves by the same delay. To avoid wrong quantities, the most common projects get calculation rules that are tested and validated by your experts. For the other projects, the assistant estimates the quantities and the view says so.
+
+**Changes** to this scope are agreed in writing, with their effect on the timeline, before work starts.
 
 ## 4. Testing workflow
 
-1. **Automated tests** on every change: quantities, totals and product swaps.
+1. **Automated tests** on every change: quantities, totals, search and product swaps.
 2. **Conversation tests** in the Alpic Playground, then in ChatGPT and Claude.
 3. **Customer acceptance:** your team runs the scenarios below and approves the milestone.
 
@@ -54,9 +69,6 @@ Each milestone ends with a demo and your approval before the next one starts. Di
 | 2 | "Lay laminate in a 20 m² living room." | 22 m² including 10% for cuts, rounded up to full packs, with underlay. |
 | 3 | "I want to repaint my bedroom." | The assistant asks for the dimensions or the area before showing a list. |
 | 4 | The user picks a cheaper paint in the view. | Product, number of cans and total update. |
-| 5 | "Help me rewire my kitchen." | No product list. The assistant explains this is not covered. |
+| 5 | "Help me rewire my kitchen." | No product list. The assistant explains this is not covered yet. |
 | 6 | The user clicks Checkout, picks a delivery option, then Pay. | A confirmation with an order number. Nothing is charged. |
-
-*Calculation assumptions for milestone 1: 10 m² per litre per coat, 1.6 m² per door, 1.4 m² per window. To be validated by Leroy Merlin.*
-
-**Milestone 1 is accepted when** all six scenarios pass in the Alpic Playground and in at least one of ChatGPT or Claude.
+| 7 | "What is your cheapest laminate?" | The matching product with its pack size and price. |

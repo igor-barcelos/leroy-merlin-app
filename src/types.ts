@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import type { catalog, deliveries, ranges, wallColors } from "./catalog.js";
 import type { app } from "./server.js";
 
@@ -14,6 +15,10 @@ export type Item = {
   unit: "L" | "m²" | "m" | "pc";
   products: Record<Range, Product>;
 };
+
+// Search
+export type Search = { query: string; range?: Range };
+export type Result = Product & { id: ItemId; label: string; unit: Item["unit"]; range: Range };
 
 // Plan
 export type Room = {
@@ -52,8 +57,10 @@ export type Receipt = { id: string; delivery: Delivery; total: number };
 
 // View
 export type Point = [x: number, y: number, z: number];
+export type FrameProps = { children: ReactNode };
 export type ProjectProps = { plan?: Plan };
 export type RoomProps = { room: Room; wallColor: string; laminate: boolean; label: string };
+export type PictureProps = { id: ItemId; color: string };
 export type WallProps = { color: string; label: string };
 export type Choices = {
   color: WallColor;

@@ -8,7 +8,7 @@
   --border: #dfe1da;
 
   color: var(--text);
-  background: var(--surface);
+  background: var(--soft);
   font: 15px/1.4 system-ui, sans-serif;
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -41,12 +41,39 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 10px 16px;
-  background: var(--green);
-  color: #1d1d1b;
+  gap: 12px;
+  padding: 8px 16px;
+  background: var(--surface);
+  border-bottom: 3px solid var(--green);
+}
+.brand img {
+  height: 44px;
+  border-radius: 6px;
 }
 .brand strong {
-  letter-spacing: 0.04em;
+  flex: 1;
+  font-size: 16px;
+}
+.badge {
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #1d1d1b;
+  background: var(--green);
+  border-radius: 999px;
+}
+.found {
+  margin: 0;
+  padding: 14px 16px 0;
+  color: var(--muted);
+}
+.range::first-letter {
+  text-transform: uppercase;
+}
+.price small {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--muted);
 }
 .loading {
   padding: 32px 16px;
@@ -113,7 +140,7 @@ details ul {
 .ranges button {
   padding: 7px 14px;
   margin-right: 6px;
-  background: var(--soft);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 6px;
   text-transform: capitalize;
@@ -133,17 +160,19 @@ details ul {
 .lines li {
   display: flex;
   gap: 12px;
-  padding: 12px 0;
-  border-top: 1px solid var(--border);
+  padding: 12px;
+  margin-bottom: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
 }
-.icon {
+.picture {
   flex: none;
-  width: 40px;
-  height: 40px;
-  padding: 9px;
+  width: 64px;
+  height: 64px;
+  padding: 6px;
   border-radius: 8px;
   background: var(--soft);
-  color: var(--green-dark);
 }
 .product {
   flex: 1;
@@ -166,7 +195,8 @@ details ul {
   border-radius: 6px;
 }
 .price {
-  font-weight: 600;
+  font-size: 17px;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 .remove {
@@ -188,7 +218,7 @@ details ul {
 
 footer {
   padding: 14px 16px;
-  background: var(--soft);
+  background: var(--surface);
   border-top: 1px solid var(--border);
 }
 footer div {
@@ -274,7 +304,8 @@ footer small {
   align-items: center;
   margin: 16px 0 0;
   padding: 10px 12px;
-  background: var(--soft);
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 8px;
 }
 .error {

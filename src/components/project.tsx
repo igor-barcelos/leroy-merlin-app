@@ -1,46 +1,16 @@
-import {
-  Hammer,
-  Layers,
-  type LucideIcon,
-  PaintBucket,
-  PaintRoller,
-  Rows3,
-  ScrollText,
-  Tag,
-  Trash2,
-} from "lucide-react";
-import { useUser, useViewState } from "skybridge/web";
+import { Trash2 } from "lucide-react";
+import { useViewState } from "skybridge/web";
 import { ranges, wallColors } from "../catalog.js";
 import { euros } from "../functions/format.js";
 import type { Choices, ItemId, Plan, ProjectProps, Range, WallColor } from "../types.js";
 import { Checkout, Confirmation } from "./checkout.js";
-import "./project.css";
+import { Frame } from "./frame.js";
+import { Picture } from "./picture.js";
 import { Room } from "./room.js";
 import { Wall } from "./wall.js";
 
-const icons: Record<ItemId, LucideIcon> = {
-  wallPaint: PaintBucket,
-  ceilingPaint: PaintBucket,
-  roller: PaintRoller,
-  tape: Tag,
-  dustSheet: ScrollText,
-  laminate: Rows3,
-  underlay: Layers,
-  fittingKit: Hammer,
-};
-
 export function Project({ plan }: ProjectProps) {
-  const { theme } = useUser();
-
-  return (
-    <main className="app" data-theme={theme}>
-      <header className="brand">
-        <strong>LEROY MERLIN</strong>
-        <span>Project planner</span>
-      </header>
-      {plan ? <PlanView plan={plan} /> : <p className="loading">Preparing your list…</p>}
-    </main>
-  );
+  return <Frame>{plan ? <PlanView plan={plan} /> : <p className="loading">Preparing your list…</p>}</Frame>;
 }
 
 function PlanView({ plan }: { plan: Plan }) {
@@ -139,40 +109,37 @@ function PlanView({ plan }: { plan: Plan }) {
       </fieldset>
 
       <ul className="lines">
-        {lines.map(({ id, label, need, options, range, product }) => {
-          const Icon = icons[id];
-          return (
-            <li key={id}>
-              <Icon className="icon" aria-hidden />
-              <div className="product">
-                <strong>{product.name}</strong>
-                <span>
-                  {product.quantity} · you need {need}
-                </span>
-                <select
-                  aria-label={`${label} range`}
-                  value={range}
-                  onChange={(event) => setOne(id, event.target.value as Range)}
-                >
-                  {options.map((option) => (
-                    <option key={option.range} value={option.range}>
-                      {option.range}, {euros(option.price)}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <span className="price">{euros(product.price)}</span>
-              <button
-                className="remove"
-                type="button"
-                aria-label={`Remove ${product.name}`}
-                onClick={() => remove(id)}
+        {lines.map(({ id, label, need, options, range, product }) => (
+          <li key={id}>
+            <Picture id={id} color={wallColors[choices.color]} />
+            <div className="product">
+              <strong>{product.name}</strong>
+              <span>
+                {product.quantity} · you need {need}
+              </span>
+              <select
+                aria-label={`${label} range`}
+                value={range}
+                onChange={(event) => setOne(id, event.target.value as Range)}
               >
-                <Trash2 size={18} aria-hidden />
-              </button>
-            </li>
-          );
-        })}
+                {options.map((option) => (
+                  <option key={option.range} value={option.range}>
+                    {option.range}, {euros(option.price)}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <span className="price">{euros(product.price)}</span>
+            <button
+              className="remove"
+              type="button"
+              aria-label={`Remove ${product.name}`}
+              onClick={() => remove(id)}
+            >
+              <Trash2 size={18} aria-hidden />
+            </button>
+          </li>
+        ))}
       </ul>
 
       <footer>
