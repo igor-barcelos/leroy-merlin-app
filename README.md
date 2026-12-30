@@ -33,7 +33,7 @@ They cover the quantities, the pack sizes and the totals, including scenarios 1 
 |---|---|
 | `src/server.ts` | The app and the instructions for the assistant |
 | `src/tools/` | One file per tool: name, description, inputs and view |
-| `src/planner.ts` | Quantities and prices |
+| `src/functions/planner.ts` | Quantities and prices |
 | `src/catalog.ts` | Sample products |
 | `src/types.ts` | All the types |
 | `src/views/` | One view per tool, as Skybridge requires |

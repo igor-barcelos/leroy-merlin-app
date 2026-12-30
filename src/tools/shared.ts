@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { ranges } from "../catalog.js";
-import { describePlan } from "../planner.js";
+import { describePlan } from "../functions/planner.js";
 import type { Plan } from "../types.js";
 
 export const range = z

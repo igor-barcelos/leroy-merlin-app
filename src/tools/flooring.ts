@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { planFlooring } from "../planner.js";
+import { planFlooring } from "../functions/planner.js";
 import type { Flooring } from "../types.js";
 import { annotations, range, reply } from "./shared.js";
 

@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { wallColors } from "../catalog.js";
-import { planPainting } from "../planner.js";
+import { planPainting } from "../functions/planner.js";
 import type { Painting, WallColor } from "../types.js";
 import { annotations, range, reply } from "./shared.js";
 

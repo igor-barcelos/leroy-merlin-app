@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cheapestPacks, describePlan, planFlooring, planPainting } from "../src/planner.js";
+import { cheapestPacks, describePlan, planFlooring, planPainting } from "../src/functions/planner.js";
 
 const bedroom = {
   length: 4,

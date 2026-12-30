@@ -1,5 +1,5 @@
-import { catalog, ranges } from "./catalog.js";
-import type { Flooring, ItemId, Line, Pack, Painting, Plan } from "./types.js";
+import { catalog, ranges } from "../catalog.js";
+import type { Flooring, ItemId, Line, Pack, Painting, Plan } from "../types.js";
 
 // To be validated by a Leroy Merlin expert (see SOW.md).
 const coats = 2;
