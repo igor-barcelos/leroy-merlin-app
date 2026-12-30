@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { runOrder } from "../src/tools/order.js";
 import { cheapestPacks, describePlan, planFlooring, planPainting } from "../src/functions/planner.js";
 
 const bedroom = {
@@ -63,6 +64,13 @@ describe("flooring (SoW scenario 2)", () => {
     expect(laminate.need).toBe("22 m²");
     expect(laminate.options[1].quantity).toBe("12 × 1.99 m²");
   });
+});
+
+it("adds the delivery fee to a simulated order", async () => {
+  const lines = [{ name: "Paint", quantity: "1 × 1 L", price: 14.9 }];
+  const { structuredContent } = await runOrder({ lines, delivery: "home" });
+  expect(structuredContent.total).toBe(24.8);
+  expect(structuredContent.id).toMatch(/^LM-\d{6}$/);
 });
 
 it("gives the model a total for the chosen range", () => {

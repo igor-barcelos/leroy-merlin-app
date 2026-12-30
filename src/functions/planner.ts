@@ -8,7 +8,7 @@ const doorArea = 1.6;
 const windowArea = 1.4;
 const waste = 0.1;
 
-const round = (value: number) => Math.round(value * 100) / 100;
+export const round = (value: number) => Math.round(value * 100) / 100;
 
 /** Cheapest combination of packs that covers the need. */
 export function cheapestPacks(need: number, packs: Pack[]) {

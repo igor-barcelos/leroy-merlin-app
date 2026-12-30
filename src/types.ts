@@ -1,4 +1,4 @@
-import type { catalog, ranges, wallColors } from "./catalog.js";
+import type { catalog, deliveries, ranges, wallColors } from "./catalog.js";
 import type { app } from "./server.js";
 
 export type AppType = typeof app;
@@ -44,6 +44,12 @@ export type Plan = {
   lines: Line[];
 };
 
+// Order
+export type Delivery = keyof typeof deliveries;
+export type OrderLine = { name: string; quantity: string; price: number };
+export type Order = { lines: OrderLine[]; delivery: Delivery };
+export type Receipt = { id: string; delivery: Delivery; total: number };
+
 // View
 export type Point = [x: number, y: number, z: number];
 export type ProjectProps = { plan?: Plan };
@@ -53,4 +59,13 @@ export type Choices = {
   color: WallColor;
   ranges: Partial<Record<ItemId, Range>>;
   removed: ItemId[];
+  checkout: boolean;
+  delivery: Delivery;
+  receipt?: Receipt;
 };
+export type CheckoutProps = Order & {
+  onDelivery: (delivery: Delivery) => void;
+  onBack: () => void;
+  onPaid: (receipt: Receipt) => void;
+};
+export type ConfirmationProps = { receipt: Receipt };

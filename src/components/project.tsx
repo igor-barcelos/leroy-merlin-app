@@ -11,7 +11,9 @@ import {
 } from "lucide-react";
 import { useUser, useViewState } from "skybridge/web";
 import { ranges, wallColors } from "../catalog.js";
+import { euros } from "../functions/format.js";
 import type { Choices, ItemId, Plan, ProjectProps, Range, WallColor } from "../types.js";
+import { Checkout, Confirmation } from "./checkout.js";
 import "./project.css";
 import { Room } from "./room.js";
 import { Wall } from "./wall.js";
@@ -26,9 +28,6 @@ const icons: Record<ItemId, LucideIcon> = {
   underlay: Layers,
   fittingKit: Hammer,
 };
-
-const euros = (price: number) =>
-  new Intl.NumberFormat("en-IE", { style: "currency", currency: "EUR" }).format(price);
 
 export function Project({ plan }: ProjectProps) {
   const { theme } = useUser();
@@ -48,7 +47,11 @@ function PlanView({ plan }: { plan: Plan }) {
   // Shared with the model, so it knows what the user picked.
   // Defaults are applied here because data-llm can fill this state before the user does.
   const [saved, setSaved] = useViewState<Partial<Choices>>({});
-  const choices: Choices = { color: plan.color, ranges: {}, removed: [], ...saved };
+  const choices: Choices = { color: plan.color, ranges: {}, removed: [],
+    checkout: false,
+    delivery: "pickup",
+    ...saved,
+  };
   const save = (change: Partial<Choices>) => setSaved({ ...choices, ...change });
 
   const lines = plan.lines
@@ -66,6 +69,19 @@ function PlanView({ plan }: { plan: Plan }) {
   const remove = (id: ItemId) => save({ removed: [...choices.removed, id] });
 
   const summary = lines.map(({ product }) => `${product.name} (${product.quantity})`).join(", ");
+
+  if (choices.receipt) return <Confirmation receipt={choices.receipt} />;
+  if (choices.checkout) {
+    return (
+      <Checkout
+        lines={lines.map(({ product }) => product)}
+        delivery={choices.delivery}
+        onDelivery={(delivery) => save({ delivery })}
+        onBack={() => save({ checkout: false })}
+        onPaid={(receipt) => save({ receipt })}
+      />
+    );
+  }
 
   return (
     <div data-llm={`${plan.title}. To buy: ${summary}. Total: ${euros(total)}`}>
@@ -164,6 +180,14 @@ function PlanView({ plan }: { plan: Plan }) {
           <span>Total, {lines.length} products</span>
           <strong aria-live="polite">{euros(total)}</strong>
         </div>
+        <button
+          className="pay"
+          type="button"
+          disabled={lines.length === 0}
+          onClick={() => save({ checkout: true })}
+        >
+          Checkout
+        </button>
         <small>Sample catalogue: products and prices are illustrative.</small>
       </footer>
     </div>

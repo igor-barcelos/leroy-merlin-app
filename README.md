@@ -39,6 +39,7 @@ They cover the quantities, the pack sizes and the totals, including scenarios 1 
 | `src/views/` | One view per tool, as Skybridge requires |
 | `src/components/project.tsx` | The screen shared by both views |
 | `src/components/room.tsx` | Drawing of the room, to scale |
+| `src/components/checkout.tsx` | Checkout and order confirmation (simulated) |
 | `src/components/wall.tsx` | Drawing of one wall, when only the area is known |
 
 ## Choices and shortcuts
@@ -46,5 +47,6 @@ They cover the quantities, the pack sizes and the totals, including scenarios 1 
 - **Sample catalogue.** Products are based on the Leroy Merlin range, with indicative prices that were not checked against the live site. Milestone 2 replaces `catalog.ts` with the Leroy Merlin API.
 - **All ranges are sent at once.** The view can swap a product and update the total without calling the server again.
 - **The view shares its state with the assistant,** so it knows which products the user picked.
+- **Simulated checkout.** `place-order` returns a made-up order number: no order is created and nothing is charged. Only the view can call it, so the user always confirms with the Pay button. The real version would price the order on the server and hand payment to leroymerlin.fr.
 - **No logo or product photos.** Their use needs Leroy Merlin's approval, so the app uses the brand colour and icons.
 - **English only.** A French interface is needed before real customers use the app.

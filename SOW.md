@@ -22,15 +22,16 @@
 | R3 | See products, pack sizes, prices and the total in a Leroy Merlin branded view, on mobile and desktop | 1 |
 | R4 | Swap a product for a cheaper or better one and see the new total | 1 |
 | R5 | See real prices and stock for their store | 2 |
-| R6 | Send the list to their Leroy Merlin basket and pay on leroymerlin.fr | 3 |
+| R6 | Check out from the view, with payment simulated | 1 |
+| R7 | Send the list to their Leroy Merlin basket and pay on leroymerlin.fr | 3 |
 
-**Out of scope:** payment inside the chat, electrical, gas and structural work, booking an installer, order tracking.
+**Out of scope:** real payment inside the chat, electrical, gas and structural work, booking an installer, order tracking.
 
 ## 3. Scope, milestones and timeline
 
 | Milestone | Deliverables | Timeline |
 |---|---|---|
-| **1. Proof of concept** | Hosted app covering painting and laminate flooring, with a sample catalogue. Demo video, source code. | Week 1 |
+| **1. Proof of concept** | Hosted app covering painting and laminate flooring, with a sample catalogue and a simulated checkout. Demo video, source code. | Week 1 |
 | **2. Live catalogue** | Connection to the product, price and stock APIs. Store selection. | Weeks 2–4 |
 | **3. Basket and pilot** | Transfer to the online basket. Usage dashboard. Pilot with a small group of customers. | Weeks 5–7 |
 | **4. Launch** | Fixes from the pilot. Submission to the ChatGPT and Claude app directories. Handover and training. | Week 8 |
@@ -54,7 +55,8 @@ Each milestone ends with a demo and your approval before the next one starts. Di
 | 3 | "I want to repaint my bedroom." | The assistant asks for the dimensions or the area before showing a list. |
 | 4 | The user picks a cheaper paint in the view. | Product, number of cans and total update. |
 | 5 | "Help me rewire my kitchen." | No product list. The assistant explains this is not covered. |
+| 6 | The user clicks Checkout, picks a delivery option, then Pay. | A confirmation with an order number. Nothing is charged. |
 
 *Calculation assumptions for milestone 1: 10 m² per litre per coat, 1.6 m² per door, 1.4 m² per window. To be validated by Leroy Merlin.*
 
-**Milestone 1 is accepted when** all five scenarios pass in the Alpic Playground and in at least one of ChatGPT or Claude.
+**Milestone 1 is accepted when** all six scenarios pass in the Alpic Playground and in at least one of ChatGPT or Claude.

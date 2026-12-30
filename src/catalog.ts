@@ -158,3 +158,9 @@ export const wallColors = {
   terracotta: "#cf8260",
   navy: "#3d5474",
 } as const;
+
+// Example delivery options.
+export const deliveries = {
+  pickup: { label: "Click & collect", detail: "Ready in 2 hours at your store", price: 0 },
+  home: { label: "Home delivery", detail: "Delivered in 2 to 3 working days", price: 9.9 },
+} as const;
