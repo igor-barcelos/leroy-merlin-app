@@ -51,7 +51,7 @@ Each milestone ends with a demo and your written approval.
 | Brand team | Approval to use the logo and product images, and review of the view | Week 2 |
 | Department experts | Validation of the calculation rules and safety messages | Before the pilot |
 
-**Data.** The app is hosted on Alpic. No personal data is collected in milestones 1 and 2. From milestone 3, the app handles the selected store and the list, after review by your data protection team.
+**Data.** The app is hosted on Alpic. No personal data is collected in milestones 1 and 2. In milestone 3, the list is sent to the customer's basket, so your data protection team reviews the app before the pilot.
 
 **Main risks.** If API access is late, the app stays on the sample catalogue and milestone 2 moves by the same delay. To avoid wrong quantities, the most common projects get calculation rules that are tested and validated by your experts. For the other projects, the assistant estimates the quantities and the view says so.
 
