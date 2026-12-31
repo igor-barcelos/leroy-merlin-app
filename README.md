@@ -4,13 +4,22 @@ An MCP App for ChatGPT and Claude. The user describes a painting or laminate flo
 
 Built with [Skybridge](https://docs.skybridge.tech) and hosted on [Alpic](https://alpic.ai). This is milestone 1 of the [Statement of Work](SOW.md).
 
-> Proof of concept for a hiring exercise, not affiliated with Leroy Merlin.
-
 ## Try it online
 
 - **Playground:** https://leroy-merlin-app-c62e1e16.alpic.live/try
 - **MCP server** (to add as a connector in Claude or ChatGPT): https://leroy-merlin-app-c62e1e16.alpic.live/mcp
 - **Demo video:** https://youtu.be/jl3HsZGQ8XU
+
+## Prompt examples
+
+- "I want to repaint a 4 × 3 m bedroom, 2.5 m high, walls and ceiling, one door and one window."
+- "I need to paint a 4 m² wall in terracotta."
+- "Lay laminate in a 20 m² living room, with the cheapest products."
+- "What is your cheapest laminate flooring?"
+- "Do you have masking tape?"
+- "Je veux repeindre ma chambre de 4 × 3 m, murs et plafond."
+
+The view follows the language of the conversation, in French or English. Click **Checkout** under the list to try the simulated payment.
 
 ## Run it locally
 
@@ -51,13 +60,3 @@ They cover the quantities, the pack sizes, the totals and the search, including 
 | `src/components/room.tsx` | Drawing of the room, to scale |
 | `src/components/checkout.tsx` | Checkout and order confirmation (simulated) |
 | `src/components/wall.tsx` | Drawing of one wall, when only the area is known |
-
-## Choices and shortcuts
-
-- **Sample catalogue.** Products are based on the Leroy Merlin range, with indicative prices that were not checked against the live site. Milestone 2 replaces `catalog.ts` with the Leroy Merlin API.
-- **All ranges are sent at once.** The view can swap a product and update the total without calling the server again.
-- **The view shares its state with the assistant,** so it knows which products the user picked.
-- **Simulated checkout.** `place-order` returns a made-up order number: no order is created and nothing is charged. Only the view can call it, so the user always confirms with the Pay button. The real version would price the order on the server and hand payment to leroymerlin.fr.
-- **Logo, but no product photos.** The Leroy Merlin logo is used for this demo only, with a "Demo" badge. Products are shown with our own drawings: real photos need Leroy Merlin's approval.
-- **Simple search.** `search-products` matches keywords against the sample catalogue. The real version would call the Leroy Merlin search API.
-- **French and English.** The assistant passes the language of the user, and French is the default. Any other language gets the English view.
